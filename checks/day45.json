@@ -1,0 +1,61 @@
+{
+  "day": "day45",
+  "pass_mark": 80,
+  "title": "Day 45: Two techniques for your Checkpoint 2 retrieval tool",
+  "checks": [
+    {
+      "type": "file_exists",
+      "label": "day45_answers.md exists",
+      "points": 10,
+      "path": "day45_answers.md"
+    },
+    {
+      "type": "sections",
+      "label": "Has Part A (my two techniques) and Part B (one I would not add)",
+      "points": 15,
+      "path": "day45_answers.md",
+      "patterns": [
+        "Part A",
+        "Part B"
+      ]
+    },
+    {
+      "type": "count_at_least",
+      "label": "Names at least 2 techniques from the trade-off table",
+      "points": 20,
+      "path": "day45_answers.md",
+      "pattern": "\\b(BM25|hybrid|RRF|filters?|rewrit\\w*|re-?rank\\w*|cut-?off|contextual|header|MMR|edges|FINAL_K|budget)\\b",
+      "count": 2
+    },
+    {
+      "type": "count_at_least",
+      "label": "Backs each choice with a number from the table (a score like 26/28, an MRR, tokens or seconds)",
+      "points": 15,
+      "path": "day45_answers.md",
+      "pattern": "\\b\\d+\\s*/\\s*(28|30)\\b|\\b0\\.\\d{3}\\b|\\b\\d+\\s*(input\\s+)?tokens\\b|\\b\\d+(\\.\\d+)?\\s*(s|seconds)\\b",
+      "count": 2
+    },
+    {
+      "type": "contains_all",
+      "label": "Ties the choice to your own Checkpoint 2 agent and its retrieval tool",
+      "points": 15,
+      "path": "day45_answers.md",
+      "patterns": [
+        "Checkpoint 2|my agent|our agent",
+        "tool"
+      ]
+    },
+    {
+      "type": "min_words",
+      "label": "Answers are a reasonable length (80+ words)",
+      "points": 10,
+      "path": "day45_answers.md",
+      "words": 80
+    },
+    {
+      "type": "no_secrets",
+      "label": "No API key or .env in your repo (including git history)",
+      "points": 15
+    }
+  ]
+}
