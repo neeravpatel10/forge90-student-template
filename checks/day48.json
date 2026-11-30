@@ -1,104 +1,130 @@
 {
   "day": "day48",
-  "folder": "checkpoint2",
   "pass_mark": 80,
-  "title": "Day 48: Checkpoint 2, your own agent (automatic part: out of 100, worth 25 of the grade)",
+  "title": "Day 48: Tune Fixie, then the Checkpoint 2 dry run",
   "checks": [
     {
-      "type": "file_exists",
-      "label": "PLAN.md is still there",
+      "type": "py_compiles",
+      "label": "tune.py has no syntax errors",
       "points": 5,
-      "path": "PLAN.md"
+      "path": "tune.py"
     },
     {
-      "type": "min_words",
-      "label": "README.md explains the agent (300+ words)",
-      "points": 8,
-      "path": "README.md",
-      "words": 300
+      "type": "contains_all",
+      "label": "tune.py is Fixie's final pipeline with the knobs (copied from day48_demo_tune.py)",
+      "points": 5,
+      "path": "tune.py",
+      "patterns": [
+        "^SETTINGS\\s*=",
+        "def search\\(",
+        "def rerank\\(",
+        "def mmr\\("
+      ]
+    },
+    {
+      "type": "contains_all",
+      "label": "Step 1: the baseline was run (results/baseline.json, 26/28)",
+      "points": 10,
+      "path": "results/baseline.json",
+      "patterns": [
+        "\"label\": \"baseline\"",
+        "\"per_category\"",
+        "\"hit5\": 26,"
+      ]
+    },
+    {
+      "type": "file_exists",
+      "label": "Step 3: the held-out check was run (results/base_check.json)",
+      "points": 4,
+      "path": "results/base_check.json"
+    },
+    {
+      "type": "file_exists",
+      "label": "day48_answers.md exists",
+      "points": 2,
+      "path": "day48_answers.md"
     },
     {
       "type": "sections",
-      "label": "README.md has a Mermaid architecture diagram, a file map and how to run it",
-      "points": 10,
-      "path": "README.md",
+      "label": "day48_answers.md has Baseline, Mission and Holdout sections",
+      "points": 6,
+      "path": "day48_answers.md",
       "patterns": [
-        "```mermaid",
-        "file map",
-        "streamlit run|cli\\.py|python app\\.py"
+        "^#+.*Baseline",
+        "^#+.*Mission",
+        "^#+.*Holdout"
       ]
-    },
-    {
-      "type": "file_exists",
-      "label": "requirements.txt exists",
-      "points": 3,
-      "path": "requirements.txt"
-    },
-    {
-      "type": "py_compiles",
-      "label": "agent.py has no syntax errors",
-      "points": 4,
-      "path": "agent.py"
-    },
-    {
-      "type": "contains_all",
-      "label": "agent.py: create_agent, tools, memory, approval, a Pydantic model",
-      "points": 10,
-      "path": "agent.py",
-      "patterns": [
-        "create_agent",
-        "@tool|tools\\s*=",
-        "checkpointer|InMemorySaver|SqliteSaver",
-        "HumanInTheLoopMiddleware|interrupt\\(",
-        "BaseModel"
-      ]
-    },
-    {
-      "type": "py_runs",
-      "label": "tests/test_offline.py runs and its tests pass (no key, no network)",
-      "points": 20,
-      "path": "tests/test_offline.py",
-      "timeout": 180
     },
     {
       "type": "count_at_least",
-      "label": "answer_key.jsonl has at least 8 tasks",
+      "label": "Step 2: at least two missions",
       "points": 8,
-      "path": "answer_key.jsonl",
-      "pattern": "^\\s*\\{.*\\\"question\\\"",
-      "count": 8
+      "path": "day48_answers.md",
+      "pattern": "^#+\\s*Mission\\s*\\d",
+      "count": 2
     },
     {
       "type": "contains_all",
-      "label": "one task is unanswerable",
-      "points": 4,
-      "path": "answer_key.jsonl",
+      "label": "Step 2: the measured numbers are pasted (TOTAL lines, x/28, MRR, flipped)",
+      "points": 10,
+      "path": "day48_answers.md",
       "patterns": [
-        "\\\"unanswerable\\\"\\s*:\\s*true"
-      ]
-    },
-    {
-      "type": "py_compiles",
-      "label": "eval_answer_key.py has no syntax errors",
-      "points": 3,
-      "path": "eval_answer_key.py"
-    },
-    {
-      "type": "contains_all",
-      "label": "results/key_v0.json: the first measured run",
-      "points": 5,
-      "path": "results/key_v0.json",
-      "patterns": [
-        "\\\"score\\\""
+        "TOTAL\\s+\\d{1,2}/\\d{1,2}",
+        "\\b\\d{1,2}\\s*/\\s*28\\b",
+        "MRR",
+        "flipped"
       ]
     },
     {
       "type": "contains_all",
-      "label": "results/key_final.json: the final measured run",
-      "points": 5,
-      "path": "results/key_final.json",
+      "label": "Step 2: a prediction before each run, and keep or reject after",
+      "points": 6,
+      "path": "day48_answers.md",
       "patterns": [
-        "\\\"score\\\""
+        "predict",
+        "\\bkeep\\b|\\breject"
+      ]
+    },
+    {
+      "type": "contains_all",
+      "label": "Step 3: the overfitting question is answered",
+      "points": 6,
+      "path": "day48_answers.md",
+      "patterns": [
+        "overfit|held[- ]?out"
+      ]
+    },
+    {
+      "type": "min_words",
+      "label": "day48_answers.md explains the results (250+ words)",
+      "points": 5,
+      "path": "day48_answers.md",
+      "words": 250
+    },
+    {
+      "type": "file_exists",
+      "label": "checkpoint2_status.md exists",
+      "points": 2,
+      "path": "checkpoint2_status.md"
+    },
+    {
+      "type": "contains_all",
+      "label": "Step 4: the check_submission.py day49 output is pasted",
+      "points": 10,
+      "path": "checkpoint2_status.md",
+      "patterns": [
+        "Score:\\s*[\\d.]+/100",
+        "Status:\\s*(COMPLETE|PARTIAL|BLOCKED)"
+      ]
+    },
+    {
+      "type": "sections",
+      "label": "Step 5: the gaps are listed, and the score after the fixes",
+      "points": 6,
+      "path": "checkpoint2_status.md",
+      "patterns": [
+        "^#+.*Gaps",
+        "^#+.*After"
       ]
     },
     {

@@ -5,7 +5,7 @@
   "checks": [
     {
       "type": "file_exists",
-      "label": "my_tasks.jsonl exists (keep this name: Day 42 reads it)",
+      "label": "my_tasks.jsonl exists (keep this name: Day 43 reads it)",
       "points": 6,
       "path": "my_tasks.jsonl"
     },

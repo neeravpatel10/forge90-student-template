@@ -1,61 +1,116 @@
 {
   "day": "day46",
   "pass_mark": 80,
-  "title": "Day 46: Two techniques for your Checkpoint 2 retrieval tool",
+  "title": "Day 46: Give Fixie a new source (v4)",
   "checks": [
     {
       "type": "file_exists",
-      "label": "day46_answers.md exists",
+      "label": "fixie_new_source.py exists",
+      "points": 6,
+      "path": "fixie_new_source.py"
+    },
+    {
+      "type": "py_compiles",
+      "label": "fixie_new_source.py has no syntax errors",
+      "points": 8,
+      "path": "fixie_new_source.py"
+    },
+    {
+      "type": "contains_all",
+      "label": "Your source goes through the course's loader (Parts A-B)",
+      "points": 12,
+      "path": "fixie_new_source.py",
+      "patterns": [
+        "load_kb\\(|load_tickets\\(",
+        "my_sources|my_tickets",
+        "chunks_contextual",
+        "assert"
+      ]
+    },
+    {
+      "type": "contains_all",
+      "label": "Context sentences and the rebuilt v4 index (Parts C-D)",
+      "points": 12,
+      "path": "fixie_new_source.py",
+      "patterns": [
+        "write_contexts|CONTEXT_FILE",
+        "build_index",
+        "search_index",
+        "get_index\\("
+      ]
+    },
+    {
+      "type": "contains_all",
+      "label": "Your task is scored and the 30-task key re-scored (Part D)",
       "points": 10,
+      "path": "fixie_new_source.py",
+      "patterns": [
+        "[\"']relevant[\"']",
+        "score_retrieval",
+        "summarise|load_key"
+      ]
+    },
+    {
+      "type": "contains_all",
+      "label": "A duplicate check (Part E)",
+      "points": 6,
+      "path": "fixie_new_source.py",
+      "patterns": [
+        "near_copies|copied_tickets|normalise"
+      ]
+    },
+    {
+      "type": "file_exists",
+      "label": "day46_answers.md exists",
+      "points": 4,
       "path": "day46_answers.md"
     },
     {
       "type": "sections",
-      "label": "Has Part A (my two techniques) and Part B (one I would not add)",
-      "points": 15,
+      "label": "Has Part A to Part E",
+      "points": 10,
       "path": "day46_answers.md",
       "patterns": [
         "Part A",
-        "Part B"
+        "Part B",
+        "Part C",
+        "Part D",
+        "Part E"
       ]
     },
     {
-      "type": "count_at_least",
-      "label": "Names at least 2 techniques from the trade-off table",
-      "points": 20,
-      "path": "day46_answers.md",
-      "pattern": "\\b(BM25|hybrid|RRF|filters?|rewrit\\w*|re-?rank\\w*|cut-?off|contextual|header|MMR|edges|FINAL_K|budget)\\b",
-      "count": 2
-    },
-    {
-      "type": "count_at_least",
-      "label": "Backs each choice with a number from the table (a score like 26/28, an MRR, tokens or seconds)",
-      "points": 15,
-      "path": "day46_answers.md",
-      "pattern": "\\b\\d+\\s*/\\s*(28|30)\\b|\\b0\\.\\d{3}\\b|\\b\\d+\\s*(input\\s+)?tokens\\b|\\b\\d+(\\.\\d+)?\\s*(s|seconds)\\b",
-      "count": 2
-    },
-    {
       "type": "contains_all",
-      "label": "Ties the choice to your own Checkpoint 2 agent and its retrieval tool",
-      "points": 15,
+      "label": "Reports a section id, before/after, and the key's numbers",
+      "points": 10,
       "path": "day46_answers.md",
       "patterns": [
-        "Checkpoint 2|my agent|our agent",
-        "tool"
+        "(FAQ|TCK)-\\d+",
+        "before",
+        "after",
+        "hit@5",
+        "MRR"
       ]
     },
     {
       "type": "min_words",
-      "label": "Answers are a reasonable length (80+ words)",
-      "points": 10,
+      "label": "Answers are a reasonable length (200+ words)",
+      "points": 4,
       "path": "day46_answers.md",
-      "words": 80
+      "words": 200
+    },
+    {
+      "type": "contains_all",
+      "label": "fixie_cache_local is in your repo's .gitignore",
+      "points": 6,
+      "path": "../.gitignore",
+      "patterns": [
+        "fixie_cache_local"
+      ]
     },
     {
       "type": "no_secrets",
       "label": "No API key or .env in your repo (including git history)",
-      "points": 15
+      "points": 12
     }
   ]
 }

@@ -1,129 +1,129 @@
 {
   "day": "day43",
   "pass_mark": 80,
-  "title": "Day 43: Break Fixie's extractor + download the re-ranker",
+  "title": "Day 43: BM25 by hand, v0 vs v1 on your own tasks, one knob on Redwood",
   "checks": [
     {
       "type": "file_exists",
-      "label": "download_reranker.py exists",
-      "points": 4,
-      "path": "download_reranker.py"
-    },
-    {
-      "type": "py_compiles",
-      "label": "download_reranker.py has no syntax errors",
-      "points": 4,
-      "path": "download_reranker.py"
-    },
-    {
-      "type": "contains_all",
-      "label": "Downloads bge-reranker-base (int8 ONNX + tokenizer) and loads it (Part A)",
-      "points": 10,
-      "path": "download_reranker.py",
-      "patterns": [
-        "hf_hub_download",
-        "Xenova/bge-reranker-base",
-        "model_int8\\.onnx",
-        "tokenizer\\.json",
-        "InferenceSession"
-      ]
-    },
-    {
-      "type": "file_exists",
-      "label": "fixie_tricky.py exists",
-      "points": 4,
-      "path": "fixie_tricky.py"
-    },
-    {
-      "type": "py_compiles",
-      "label": "fixie_tricky.py has no syntax errors",
-      "points": 6,
-      "path": "fixie_tricky.py"
-    },
-    {
-      "type": "contains_all",
-      "label": "Plans and checks tricky questions with Fixie v2 (Part B)",
-      "points": 10,
-      "path": "fixie_tricky.py",
-      "patterns": [
-        "day43_demo_fixie",
-        "plan_question",
-        "validate_plan",
-        "search\\("
-      ]
-    },
-    {
-      "type": "contains_all",
-      "label": "A fixed validation rule, compared before/after (Part C)",
-      "points": 12,
-      "path": "fixie_tricky.py",
-      "patterns": [
-        "def validate_plan_fixed",
-        "wants_old_version",
-        "re\\.(search|finditer|match|fullmatch)"
-      ]
-    },
-    {
-      "type": "contains_all",
-      "label": "Re-scores v2 on the answer key (Part D)",
-      "points": 8,
-      "path": "fixie_tricky.py",
-      "patterns": [
-        "score\\(|score_retrieval",
-        "v2"
-      ]
-    },
-    {
-      "type": "file_exists",
       "label": "day43_answers.md exists",
-      "points": 4,
+      "points": 5,
       "path": "day43_answers.md"
     },
     {
       "type": "sections",
-      "label": "Has Part A to Part D",
-      "points": 8,
+      "label": "Has Part A, Part B and Part C",
+      "points": 12,
       "path": "day43_answers.md",
       "patterns": [
-        "Part A",
-        "Part B",
-        "Part C",
-        "Part D"
+        "^#+\\s*Part A",
+        "^#+\\s*Part B",
+        "^#+\\s*Part C"
       ]
     },
     {
       "type": "contains_all",
-      "label": "Reports the download, the filters, before/after and the score",
-      "points": 8,
+      "label": "Works BM25 by hand, explains the moves and checks the Day 41 prediction (Parts A-C)",
+      "points": 12,
       "path": "day43_answers.md",
       "patterns": [
-        "MB",
-        "filters?",
-        "before",
-        "after",
-        "/\\s*28"
+        "\\bidf\\b",
+        "\\bln\\b|log",
+        "BM25",
+        "avgdl|average",
+        "RRF",
+        "\\brank",
+        "[Pp]redict",
+        "\\bk1\\b|\\bb\\s*="
       ]
     },
     {
       "type": "min_words",
       "label": "Answers are a reasonable length (250+ words)",
-      "points": 4,
+      "points": 5,
       "path": "day43_answers.md",
       "words": 250
     },
     {
-      "type": "contains_all",
-      "label": "fixie_cache_local.* is in your repo's .gitignore",
+      "type": "file_exists",
+      "label": "day43_handcalc.py exists",
       "points": 4,
-      "path": "../.gitignore",
+      "path": "day43_handcalc.py"
+    },
+    {
+      "type": "py_compiles",
+      "label": "day43_handcalc.py has no syntax errors",
+      "points": 6,
+      "path": "day43_handcalc.py"
+    },
+    {
+      "type": "contains_all",
+      "label": "It checks the hand numbers with Counter, math.log and rank-bm25 (Part A)",
+      "points": 12,
+      "path": "day43_handcalc.py",
       "patterns": [
-        "fixie_cache_local"
+        "Counter",
+        "math\\.log",
+        "BM25Okapi",
+        "get_scores",
+        "\\bassert\\b",
+        "tokenize"
+      ]
+    },
+    {
+      "type": "file_exists",
+      "label": "day43_compare.py exists",
+      "points": 4,
+      "path": "day43_compare.py"
+    },
+    {
+      "type": "py_compiles",
+      "label": "day43_compare.py has no syntax errors",
+      "points": 6,
+      "path": "day43_compare.py"
+    },
+    {
+      "type": "contains_all",
+      "label": "It imports Fixie, reads your Day 41 tasks and runs v0 and v1 (Part B)",
+      "points": 10,
+      "path": "day43_compare.py",
+      "patterns": [
+        "day43_demo_fixie",
+        "my_tasks\\.jsonl",
+        "day41",
+        "[\"']v0[\"']",
+        "[\"']v1[\"']",
+        "score_retrieval|first_rank|hit5|rr10"
+      ]
+    },
+    {
+      "type": "file_exists",
+      "label": "day43_knob.py exists",
+      "points": 4,
+      "path": "day43_knob.py"
+    },
+    {
+      "type": "py_compiles",
+      "label": "day43_knob.py has no syntax errors",
+      "points": 5,
+      "path": "day43_knob.py"
+    },
+    {
+      "type": "contains_all",
+      "label": "It scores Redwood with the default and one changed k1 or b (Part C)",
+      "points": 5,
+      "path": "day43_knob.py",
+      "patterns": [
+        "redwood",
+        "chunks\\.jsonl",
+        "questions\\.jsonl",
+        "\\bk1\\b",
+        "tokenize"
       ]
     },
     {
       "type": "no_secrets",
       "label": "No API key or .env in your repo (including git history)",
-      "points": 14
+      "points": 10
     }
   ]
 }

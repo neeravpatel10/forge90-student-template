@@ -1,12 +1,12 @@
 {
   "day": "day42",
   "pass_mark": 80,
-  "title": "Day 42: TF-IDF and BM25 by hand, then v0 vs v1 on your own tasks",
+  "title": "Day 42: TF-IDF by hand, in code, and one Redwood failure",
   "checks": [
     {
       "type": "file_exists",
       "label": "day42_answers.md exists",
-      "points": 5,
+      "points": 6,
       "path": "day42_answers.md"
     },
     {
@@ -22,17 +22,27 @@
     },
     {
       "type": "contains_all",
-      "label": "Works the formulas and explains the moves with today's words (Parts A and C)",
+      "label": "Part A works TF, df, IDF and TF-IDF with ln",
       "points": 14,
       "path": "day42_answers.md",
       "patterns": [
-        "\\bidf\\b",
-        "\\bln\\b|log",
+        "\\btf\\b|TF",
+        "\\bdf\\b",
+        "\\bidf\\b|IDF",
         "TF-IDF|tf-idf|tfidf",
-        "BM25",
-        "avglen|average",
-        "RRF",
-        "\\brank"
+        "\\bln\\b|log",
+        "postings|inverted"
+      ]
+    },
+    {
+      "type": "contains_all",
+      "label": "Part C names a Redwood question and explains the failure with today's words",
+      "points": 14,
+      "path": "day42_answers.md",
+      "patterns": [
+        "qst_\\d{4}",
+        "gold",
+        "repeat|repetition|long|length|rare|meaning|paraphrase"
       ]
     },
     {
@@ -45,59 +55,32 @@
     {
       "type": "file_exists",
       "label": "day42_handcalc.py exists",
-      "points": 5,
+      "points": 6,
       "path": "day42_handcalc.py"
     },
     {
       "type": "py_compiles",
       "label": "day42_handcalc.py has no syntax errors",
-      "points": 8,
+      "points": 10,
       "path": "day42_handcalc.py"
     },
     {
       "type": "contains_all",
-      "label": "It checks the hand numbers with Counter, math.log and rank-bm25 (Part B)",
-      "points": 15,
+      "label": "It checks the hand numbers with Counter, an inverted index and math.log (Part B)",
+      "points": 20,
       "path": "day42_handcalc.py",
       "patterns": [
         "Counter",
         "math\\.log",
-        "BM25Okapi",
-        "get_scores",
+        "setdefault|inverted|postings",
         "\\bassert\\b",
         "tokenize"
       ]
     },
     {
-      "type": "file_exists",
-      "label": "day42_compare.py exists",
-      "points": 5,
-      "path": "day42_compare.py"
-    },
-    {
-      "type": "py_compiles",
-      "label": "day42_compare.py has no syntax errors",
-      "points": 8,
-      "path": "day42_compare.py"
-    },
-    {
-      "type": "contains_all",
-      "label": "It imports Fixie, reads your Day 41 tasks and runs v0 and v1 (Part C)",
-      "points": 12,
-      "path": "day42_compare.py",
-      "patterns": [
-        "day42_demo_fixie",
-        "my_tasks\\.jsonl",
-        "day41",
-        "[\"']v0[\"']",
-        "[\"']v1[\"']",
-        "score_retrieval|first_rank|hit5|rr10"
-      ]
-    },
-    {
       "type": "no_secrets",
       "label": "No API key or .env in your repo (including git history)",
-      "points": 10
+      "points": 12
     }
   ]
 }

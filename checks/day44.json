@@ -1,85 +1,129 @@
 {
   "day": "day44",
   "pass_mark": 80,
-  "title": "Day 44: Re-rank your own tasks and choose the candidates (Fixie v3)",
+  "title": "Day 44: Break Fixie's extractor + download the re-ranker",
   "checks": [
     {
       "type": "file_exists",
-      "label": "rerank_mine.py exists",
-      "points": 8,
-      "path": "rerank_mine.py"
+      "label": "download_reranker.py exists",
+      "points": 4,
+      "path": "download_reranker.py"
     },
     {
       "type": "py_compiles",
-      "label": "rerank_mine.py has no syntax errors",
-      "points": 8,
-      "path": "rerank_mine.py"
+      "label": "download_reranker.py has no syntax errors",
+      "points": 4,
+      "path": "download_reranker.py"
     },
     {
       "type": "contains_all",
-      "label": "Uses Fixie v3 from the course repo on your own tasks (Part A)",
-      "points": 14,
-      "path": "rerank_mine.py",
+      "label": "Downloads bge-reranker-base (int8 ONNX + tokenizer) and loads it (Part A)",
+      "points": 10,
+      "path": "download_reranker.py",
+      "patterns": [
+        "hf_hub_download",
+        "Xenova/bge-reranker-base",
+        "model_int8\\.onnx",
+        "tokenizer\\.json",
+        "InferenceSession"
+      ]
+    },
+    {
+      "type": "file_exists",
+      "label": "fixie_tricky.py exists",
+      "points": 4,
+      "path": "fixie_tricky.py"
+    },
+    {
+      "type": "py_compiles",
+      "label": "fixie_tricky.py has no syntax errors",
+      "points": 6,
+      "path": "fixie_tricky.py"
+    },
+    {
+      "type": "contains_all",
+      "label": "Plans and checks tricky questions with Fixie v2 (Part B)",
+      "points": 10,
+      "path": "fixie_tricky.py",
       "patterns": [
         "day44_demo_fixie",
-        "[\"']v3[\"']",
-        "[\"']v2[\"']",
-        "MY_TASKS|my_tasks",
-        "top_score"
+        "plan_question",
+        "validate_plan",
+        "search\\("
       ]
     },
     {
       "type": "contains_all",
-      "label": "Times the key with several numbers of candidates (Part B)",
-      "points": 14,
-      "path": "rerank_mine.py",
+      "label": "A fixed validation rule, compared before/after (Part C)",
+      "points": 12,
+      "path": "fixie_tricky.py",
       "patterns": [
-        "fetch",
-        "perf_counter|time\\.time",
-        "summarise|score_retrieval"
+        "def validate_plan_fixed",
+        "wants_old_version",
+        "re\\.(search|finditer|match|fullmatch)"
+      ]
+    },
+    {
+      "type": "contains_all",
+      "label": "Re-scores v2 on the answer key (Part D)",
+      "points": 8,
+      "path": "fixie_tricky.py",
+      "patterns": [
+        "score\\(|score_retrieval",
+        "v2"
       ]
     },
     {
       "type": "file_exists",
       "label": "day44_answers.md exists",
-      "points": 6,
+      "points": 4,
       "path": "day44_answers.md"
     },
     {
       "type": "sections",
-      "label": "Has Part A to Part C",
-      "points": 12,
+      "label": "Has Part A to Part D",
+      "points": 8,
       "path": "day44_answers.md",
       "patterns": [
         "Part A",
         "Part B",
-        "Part C"
+        "Part C",
+        "Part D"
       ]
     },
     {
       "type": "contains_all",
-      "label": "Reports ranks, a top score, and a table of fetch / hit@5 / seconds",
-      "points": 14,
+      "label": "Reports the download, the filters, before/after and the score",
+      "points": 8,
       "path": "day44_answers.md",
       "patterns": [
-        "top.?score",
-        "fetch",
-        "hit@5|hit5",
-        "second|s/question",
-        "\\|.*\\|.*\\|"
+        "MB",
+        "filters?",
+        "before",
+        "after",
+        "/\\s*28"
       ]
     },
     {
       "type": "min_words",
-      "label": "Answers are a reasonable length (150+ words)",
-      "points": 6,
+      "label": "Answers are a reasonable length (250+ words)",
+      "points": 4,
       "path": "day44_answers.md",
-      "words": 150
+      "words": 250
+    },
+    {
+      "type": "contains_all",
+      "label": "fixie_cache_local.* is in your repo's .gitignore",
+      "points": 4,
+      "path": "../.gitignore",
+      "patterns": [
+        "fixie_cache_local"
+      ]
     },
     {
       "type": "no_secrets",
       "label": "No API key or .env in your repo (including git history)",
-      "points": 18
+      "points": 14
     }
   ]
 }
