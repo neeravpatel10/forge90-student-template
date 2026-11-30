@@ -1,11 +1,11 @@
 {
   "day": "day41",
   "pass_mark": 80,
-  "title": "Day 41: Two tasks of your own (Fixie v0 vs v1)",
+  "title": "Day 41: Two tasks of your own (scored with Fixie v0)",
   "checks": [
     {
       "type": "file_exists",
-      "label": "my_tasks.jsonl exists",
+      "label": "my_tasks.jsonl exists (keep this name: Day 42 reads it)",
       "points": 6,
       "path": "my_tasks.jsonl"
     },
@@ -19,39 +19,39 @@
     },
     {
       "type": "contains_all",
-      "label": "Tasks use the key's format: relevant section ids with grade and part, a category (Part A)",
-      "points": 12,
+      "label": "Tasks use the key's format: section ids with grade and part, one exact_id and one paraphrase (Part A)",
+      "points": 14,
       "path": "my_tasks.jsonl",
       "patterns": [
         "\"relevant\"\\s*:",
         "\"id\"\\s*:\\s*\"KB-\\d{3}#[a-z0-9-]+\"",
         "\"grade\"\\s*:\\s*2",
         "\"part\"\\s*:\\s*1",
-        "\"category\"\\s*:\\s*\"(paraphrase|exact_id)\""
+        "\"category\"\\s*:\\s*\"exact_id\"",
+        "\"category\"\\s*:\\s*\"paraphrase\""
       ]
     },
     {
       "type": "file_exists",
-      "label": "day41_compare.py exists",
+      "label": "day41_score.py exists",
       "points": 5,
-      "path": "day41_compare.py"
+      "path": "day41_score.py"
     },
     {
       "type": "py_compiles",
-      "label": "day41_compare.py has no syntax errors",
+      "label": "day41_score.py has no syntax errors",
       "points": 8,
-      "path": "day41_compare.py"
+      "path": "day41_score.py"
     },
     {
       "type": "contains_all",
-      "label": "It imports Fixie, loads your tasks and runs v0 and v1 (Part B)",
-      "points": 14,
-      "path": "day41_compare.py",
+      "label": "It imports Fixie, loads your tasks and scores them with v0 (Part B)",
+      "points": 12,
+      "path": "day41_score.py",
       "patterns": [
         "day41_demo_fixie",
         "my_tasks\\.jsonl",
         "[\"']v0[\"']",
-        "[\"']v1[\"']",
         "score_retrieval|hit5|rr10"
       ]
     },
@@ -63,34 +63,34 @@
     },
     {
       "type": "sections",
-      "label": "Has Task 1, Task 2 and Why they moved",
+      "label": "Has Task 1, Task 2 and Prediction",
       "points": 12,
       "path": "day41_answers.md",
       "patterns": [
         "^#+\\s*Task 1",
         "^#+\\s*Task 2",
-        "^#+\\s*Why they moved"
+        "^#+\\s*Prediction"
       ]
     },
     {
       "type": "contains_all",
-      "label": "Reports section ids, v0 and v1 ranks, and explains with today's words (Parts B-C)",
+      "label": "Reports section ids, v0's rank, hit@5 / RR, and predicts about keyword search (Parts B-C)",
       "points": 12,
       "path": "day41_answers.md",
       "patterns": [
         "KB-\\d{3}#",
         "v0",
-        "v1",
         "rank",
-        "BM25|RRF|token"
+        "hit@5|RR",
+        "keyword"
       ]
     },
     {
       "type": "min_words",
-      "label": "Answers are a reasonable length (200+ words)",
+      "label": "Answers are a reasonable length (150+ words)",
       "points": 4,
       "path": "day41_answers.md",
-      "words": 200
+      "words": 150
     },
     {
       "type": "no_secrets",

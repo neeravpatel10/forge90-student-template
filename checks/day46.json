@@ -1,131 +1,56 @@
 {
   "day": "day46",
   "pass_mark": 80,
-  "title": "Day 46: Tune Fixie, then the Checkpoint 2 dry run",
+  "title": "Day 46: Two techniques for your Checkpoint 2 retrieval tool",
   "checks": [
-    {
-      "type": "py_compiles",
-      "label": "tune.py has no syntax errors",
-      "points": 5,
-      "path": "tune.py"
-    },
-    {
-      "type": "contains_all",
-      "label": "tune.py is Fixie's final pipeline with the knobs (copied from day46_demo_tune.py)",
-      "points": 5,
-      "path": "tune.py",
-      "patterns": [
-        "^SETTINGS\\s*=",
-        "def search\\(",
-        "def rerank\\(",
-        "def mmr\\("
-      ]
-    },
-    {
-      "type": "contains_all",
-      "label": "Step 1: the baseline was run (results/baseline.json, 26/28)",
-      "points": 10,
-      "path": "results/baseline.json",
-      "patterns": [
-        "\"label\": \"baseline\"",
-        "\"per_category\"",
-        "\"hit5\": 26,"
-      ]
-    },
-    {
-      "type": "file_exists",
-      "label": "Step 3: the held-out check was run (results/base_check.json)",
-      "points": 4,
-      "path": "results/base_check.json"
-    },
     {
       "type": "file_exists",
       "label": "day46_answers.md exists",
-      "points": 2,
+      "points": 10,
       "path": "day46_answers.md"
     },
     {
       "type": "sections",
-      "label": "day46_answers.md has Baseline, Mission and Holdout sections",
-      "points": 6,
+      "label": "Has Part A (my two techniques) and Part B (one I would not add)",
+      "points": 15,
       "path": "day46_answers.md",
       "patterns": [
-        "^#+.*Baseline",
-        "^#+.*Mission",
-        "^#+.*Holdout"
+        "Part A",
+        "Part B"
       ]
     },
     {
       "type": "count_at_least",
-      "label": "Step 2: at least two missions",
-      "points": 8,
+      "label": "Names at least 2 techniques from the trade-off table",
+      "points": 20,
       "path": "day46_answers.md",
-      "pattern": "^#+\\s*Mission\\s*\\d",
+      "pattern": "\\b(BM25|hybrid|RRF|filters?|rewrit\\w*|re-?rank\\w*|cut-?off|contextual|header|MMR|edges|FINAL_K|budget)\\b",
+      "count": 2
+    },
+    {
+      "type": "count_at_least",
+      "label": "Backs each choice with a number from the table (a score like 26/28, an MRR, tokens or seconds)",
+      "points": 15,
+      "path": "day46_answers.md",
+      "pattern": "\\b\\d+\\s*/\\s*(28|30)\\b|\\b0\\.\\d{3}\\b|\\b\\d+\\s*(input\\s+)?tokens\\b|\\b\\d+(\\.\\d+)?\\s*(s|seconds)\\b",
       "count": 2
     },
     {
       "type": "contains_all",
-      "label": "Step 2: the measured numbers are pasted (TOTAL lines, x/28, MRR, flipped)",
-      "points": 10,
+      "label": "Ties the choice to your own Checkpoint 2 agent and its retrieval tool",
+      "points": 15,
       "path": "day46_answers.md",
       "patterns": [
-        "TOTAL\\s+\\d{1,2}/\\d{1,2}",
-        "\\b\\d{1,2}\\s*/\\s*28\\b",
-        "MRR",
-        "flipped"
-      ]
-    },
-    {
-      "type": "contains_all",
-      "label": "Step 2: a prediction before each run, and keep or reject after",
-      "points": 6,
-      "path": "day46_answers.md",
-      "patterns": [
-        "predict",
-        "\\bkeep\\b|\\breject"
-      ]
-    },
-    {
-      "type": "contains_all",
-      "label": "Step 3: the overfitting question is answered",
-      "points": 6,
-      "path": "day46_answers.md",
-      "patterns": [
-        "overfit|held[- ]?out"
+        "Checkpoint 2|my agent|our agent",
+        "tool"
       ]
     },
     {
       "type": "min_words",
-      "label": "day46_answers.md explains the results (250+ words)",
-      "points": 5,
-      "path": "day46_answers.md",
-      "words": 250
-    },
-    {
-      "type": "file_exists",
-      "label": "checkpoint2_status.md exists",
-      "points": 2,
-      "path": "checkpoint2_status.md"
-    },
-    {
-      "type": "contains_all",
-      "label": "Step 4: the check_submission.py day47 output is pasted",
+      "label": "Answers are a reasonable length (80+ words)",
       "points": 10,
-      "path": "checkpoint2_status.md",
-      "patterns": [
-        "Score:\\s*[\\d.]+/100",
-        "Status:\\s*(COMPLETE|PARTIAL|BLOCKED)"
-      ]
-    },
-    {
-      "type": "sections",
-      "label": "Step 5: the gaps are listed, and the score after the fixes",
-      "points": 6,
-      "path": "checkpoint2_status.md",
-      "patterns": [
-        "^#+.*Gaps",
-        "^#+.*After"
-      ]
+      "path": "day46_answers.md",
+      "words": 80
     },
     {
       "type": "no_secrets",
