@@ -1,0 +1,129 @@
+{
+  "day": "day42",
+  "pass_mark": 80,
+  "title": "Day 42: Break Fixie's extractor + download the re-ranker",
+  "checks": [
+    {
+      "type": "file_exists",
+      "label": "download_reranker.py exists",
+      "points": 4,
+      "path": "download_reranker.py"
+    },
+    {
+      "type": "py_compiles",
+      "label": "download_reranker.py has no syntax errors",
+      "points": 4,
+      "path": "download_reranker.py"
+    },
+    {
+      "type": "contains_all",
+      "label": "Downloads bge-reranker-base (int8 ONNX + tokenizer) and loads it (Part A)",
+      "points": 10,
+      "path": "download_reranker.py",
+      "patterns": [
+        "hf_hub_download",
+        "Xenova/bge-reranker-base",
+        "model_int8\\.onnx",
+        "tokenizer\\.json",
+        "InferenceSession"
+      ]
+    },
+    {
+      "type": "file_exists",
+      "label": "fixie_tricky.py exists",
+      "points": 4,
+      "path": "fixie_tricky.py"
+    },
+    {
+      "type": "py_compiles",
+      "label": "fixie_tricky.py has no syntax errors",
+      "points": 6,
+      "path": "fixie_tricky.py"
+    },
+    {
+      "type": "contains_all",
+      "label": "Plans and checks tricky questions with Fixie v2 (Part B)",
+      "points": 10,
+      "path": "fixie_tricky.py",
+      "patterns": [
+        "day42_demo_fixie",
+        "plan_question",
+        "validate_plan",
+        "search\\("
+      ]
+    },
+    {
+      "type": "contains_all",
+      "label": "A fixed validation rule, compared before/after (Part C)",
+      "points": 12,
+      "path": "fixie_tricky.py",
+      "patterns": [
+        "def validate_plan_fixed",
+        "wants_old_version",
+        "re\\.(search|finditer|match|fullmatch)"
+      ]
+    },
+    {
+      "type": "contains_all",
+      "label": "Re-scores v2 on the answer key (Part D)",
+      "points": 8,
+      "path": "fixie_tricky.py",
+      "patterns": [
+        "score\\(|score_retrieval",
+        "v2"
+      ]
+    },
+    {
+      "type": "file_exists",
+      "label": "day42_answers.md exists",
+      "points": 4,
+      "path": "day42_answers.md"
+    },
+    {
+      "type": "sections",
+      "label": "Has Part A to Part D",
+      "points": 8,
+      "path": "day42_answers.md",
+      "patterns": [
+        "Part A",
+        "Part B",
+        "Part C",
+        "Part D"
+      ]
+    },
+    {
+      "type": "contains_all",
+      "label": "Reports the download, the filters, before/after and the score",
+      "points": 8,
+      "path": "day42_answers.md",
+      "patterns": [
+        "MB",
+        "filters?",
+        "before",
+        "after",
+        "/\\s*28"
+      ]
+    },
+    {
+      "type": "min_words",
+      "label": "Answers are a reasonable length (250+ words)",
+      "points": 4,
+      "path": "day42_answers.md",
+      "words": 250
+    },
+    {
+      "type": "contains_all",
+      "label": "fixie_cache_local.* is in your repo's .gitignore",
+      "points": 4,
+      "path": "../.gitignore",
+      "patterns": [
+        "fixie_cache_local"
+      ]
+    },
+    {
+      "type": "no_secrets",
+      "label": "No API key or .env in your repo (including git history)",
+      "points": 14
+    }
+  ]
+}

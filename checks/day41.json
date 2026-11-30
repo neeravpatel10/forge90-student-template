@@ -1,0 +1,101 @@
+{
+  "day": "day41",
+  "pass_mark": 80,
+  "title": "Day 41: Two tasks of your own (Fixie v0 vs v1)",
+  "checks": [
+    {
+      "type": "file_exists",
+      "label": "my_tasks.jsonl exists",
+      "points": 6,
+      "path": "my_tasks.jsonl"
+    },
+    {
+      "type": "count_at_least",
+      "label": "my_tasks.jsonl has two tasks with a question each (Part A)",
+      "points": 10,
+      "path": "my_tasks.jsonl",
+      "pattern": "\"question\"\\s*:",
+      "count": 2
+    },
+    {
+      "type": "contains_all",
+      "label": "Tasks use the key's format: relevant section ids with grade and part, a category (Part A)",
+      "points": 12,
+      "path": "my_tasks.jsonl",
+      "patterns": [
+        "\"relevant\"\\s*:",
+        "\"id\"\\s*:\\s*\"KB-\\d{3}#[a-z0-9-]+\"",
+        "\"grade\"\\s*:\\s*2",
+        "\"part\"\\s*:\\s*1",
+        "\"category\"\\s*:\\s*\"(paraphrase|exact_id)\""
+      ]
+    },
+    {
+      "type": "file_exists",
+      "label": "day41_compare.py exists",
+      "points": 5,
+      "path": "day41_compare.py"
+    },
+    {
+      "type": "py_compiles",
+      "label": "day41_compare.py has no syntax errors",
+      "points": 8,
+      "path": "day41_compare.py"
+    },
+    {
+      "type": "contains_all",
+      "label": "It imports Fixie, loads your tasks and runs v0 and v1 (Part B)",
+      "points": 14,
+      "path": "day41_compare.py",
+      "patterns": [
+        "day41_demo_fixie",
+        "my_tasks\\.jsonl",
+        "[\"']v0[\"']",
+        "[\"']v1[\"']",
+        "score_retrieval|hit5|rr10"
+      ]
+    },
+    {
+      "type": "file_exists",
+      "label": "day41_answers.md exists",
+      "points": 5,
+      "path": "day41_answers.md"
+    },
+    {
+      "type": "sections",
+      "label": "Has Task 1, Task 2 and Why they moved",
+      "points": 12,
+      "path": "day41_answers.md",
+      "patterns": [
+        "^#+\\s*Task 1",
+        "^#+\\s*Task 2",
+        "^#+\\s*Why they moved"
+      ]
+    },
+    {
+      "type": "contains_all",
+      "label": "Reports section ids, v0 and v1 ranks, and explains with today's words (Parts B-C)",
+      "points": 12,
+      "path": "day41_answers.md",
+      "patterns": [
+        "KB-\\d{3}#",
+        "v0",
+        "v1",
+        "rank",
+        "BM25|RRF|token"
+      ]
+    },
+    {
+      "type": "min_words",
+      "label": "Answers are a reasonable length (200+ words)",
+      "points": 4,
+      "path": "day41_answers.md",
+      "words": 200
+    },
+    {
+      "type": "no_secrets",
+      "label": "No API key or .env in your repo (including git history)",
+      "points": 12
+    }
+  ]
+}
